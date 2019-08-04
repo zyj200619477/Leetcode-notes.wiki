@@ -1,10 +1,10 @@
 # Array
-[TOC]## n-sum Problems
+## n-sum Problems
 
-[TOC]## Two pointer method
+## Two pointer method
 
-[TOC]## Backtracking
+## Backtracking
 
-[TOC]## Binary Search
+## Binary Search
 
-[TOC]## Uncategorized
+## Uncategorized
