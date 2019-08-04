@@ -3,6 +3,7 @@
 - [Backtracking](#backtracking)
 - [Binary Search](#binary-search)
 - [Uncategorized](#uncategorized)
+# Arrays
 # n-sum Problems
 
 # Two pointer method
