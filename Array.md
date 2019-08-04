@@ -1,6 +1,6 @@
 # Array
-## n-sum Problems
-## Two pointer method
-## Backtracking
-## Binary Search
-## Uncategorized
+[TOC]## n-sum Problems
+[TOC]## Two pointer method
+[TOC]## Backtracking
+[TOC]## Binary Search
+[TOC]## Uncategorized
