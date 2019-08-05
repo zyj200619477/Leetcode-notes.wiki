@@ -11,6 +11,7 @@
 ## Trie
 ## Others
 ### Ex6.ZigZag  Conversion
+Convert the string using StringBuffer each row. Read the string from vertical down and incline upward.
 ```
 class Solution {
     public String convert(String s, int numRows) {
