@@ -11,7 +11,7 @@
 ## Trie
 ## Others
 ### Ex6.ZigZag  Conversion
-Convert the string using StringBuffer each row. Read the string from vertical down and incline upward.
+Convert the string using StringBuffer each row. Read the string from vertical down and incline upward.Time complexity and space complexity both O(n).
 ```
 class Solution {
     public String convert(String s, int numRows) {
