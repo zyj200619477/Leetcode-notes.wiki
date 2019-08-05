@@ -11,7 +11,7 @@
 ## Trie
 ## Others
 ### Ex6.ZigZag  Conversion
-’‘’
+```
 class Solution {
     public String convert(String s, int numRows) {
         StringBuffer[] sb=new StringBuffer[numRows];
@@ -32,4 +32,4 @@ class Solution {
         
     }
 }
-‘’‘
+```
