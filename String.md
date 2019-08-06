@@ -8,6 +8,8 @@
 # String
 ## Substring
 ### Ex.28 Implement strStr()
+Bruto Force
+```
   public int strStr(String haystack, String needle) {
         if(needle.equals("")) return 0;
         char[] need=needle.toCharArray();
@@ -22,6 +24,7 @@
         }
         return -1;
     }
+```
 ## Prefix and Suffix
 ## Regular Expression
 ## Trie
