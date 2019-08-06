@@ -1,5 +1,6 @@
 - [Substring](#substring)
   * [Ex.28 Implement strStr()](#ex28-implement-strstr--)
+  * [Ex.5 Longest Palindromic Substring](#ex5-longest-palindromic-substring)
 - [Prefix and Suffix](#prefix-and-suffix)
 - [Regular Expression](#regular-expression)
 - [Trie](#trie)
@@ -7,6 +8,53 @@
   * [Ex6.ZigZag  Conversion](#ex6zigzag--conversion)
 # String
 ## Substring
+### Ex.5 Longest Palindromic Substring
+```
+Dynamic programming
+Time and Space complexity both O(N^2)
+public String longestPalindrome(String s) {
+        if(s==null ||s.length()==0) return "";
+        int len=s.length();
+        boolean[][] dp=new boolean[len][len];
+        String res = null;
+        for(int i=len-1;i>=0;i--){
+            for(int j=i;j<len;j++){
+                dp[i][j] = (s.charAt(i)==s.charAt(j))&&(j-i<3 || dp[i+1][j-1]);
+                if(dp[i][j]&&(res==null || j-i+1>res.length())){
+                    res=s.substring(i,j+1);
+                }
+            }
+        }
+        return res;
+    }
+```
+    public String longestPalindrome(String s) {
+        if(s=="" ||s.length()==0) return "";
+        int start=0;
+        int end=0;
+        int len=0;
+        for(int i=0;i<s.length();i++){
+            int len1=expandAroundCenter(s,i,i);
+            int len2=expandAroundCenter(s,i,i+1);
+            len=Math.max(len1,len2);
+            if(len>end-start && len==len1){
+                start=i-(len-1)/2;
+                end=i+(len-1)/2;
+            }
+            if(len>end-start && len==len2){
+                start=i-(len-1)/2;
+                end=i+len/2;
+            }
+        }
+        return s.substring(start,end+1);
+    }
+    private int expandAroundCenter(String s,int start,int end){
+        while(start>=0 && end<s.length() && s.charAt(start)==s.charAt(end)){
+            start--;
+            end++;
+        }
+        return end-start-1;
+    }
 ### Ex.28 Implement strStr()
 Bruto Force
 ```
