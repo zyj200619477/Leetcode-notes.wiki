@@ -9,9 +9,9 @@
 # String
 ## Substring
 ### Ex.5 Longest Palindromic Substring
-```
 Dynamic programming
 Time and Space complexity both O(N^2)
+```
 public String longestPalindrome(String s) {
         if(s==null ||s.length()==0) return "";
         int len=s.length();
@@ -27,6 +27,10 @@ public String longestPalindrome(String s) {
         }
         return res;
     }
+```
+Expend aroung center.
+Time Complexity O(n), space complexity O(1).
+Calculate start and end according to odd or even length.
 ```
     public String longestPalindrome(String s) {
         if(s=="" ||s.length()==0) return "";
@@ -55,6 +59,7 @@ public String longestPalindrome(String s) {
         }
         return end-start-1;
     }
+```
 ### Ex.28 Implement strStr()
 Bruto Force
 ```
