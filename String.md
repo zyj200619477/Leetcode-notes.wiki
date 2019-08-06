@@ -1,4 +1,5 @@
 - [Substring](#substring)
+  * [Ex.28 Implement strStr()](#ex28-implement-strstr--)
 - [Prefix and Suffix](#prefix-and-suffix)
 - [Regular Expression](#regular-expression)
 - [Trie](#trie)
@@ -6,6 +7,21 @@
   * [Ex6.ZigZag  Conversion](#ex6zigzag--conversion)
 # String
 ## Substring
+### Ex.28 Implement strStr()
+  public int strStr(String haystack, String needle) {
+        if(needle.equals("")) return 0;
+        char[] need=needle.toCharArray();
+        char[] hays=haystack.toCharArray();
+        for(int i=0;i<hays.length-need.length+1;i++){
+            int j=0;
+            for(;j<need.length;j++){
+                if(need[j]!=hays[i+j])
+                    break;
+            }
+            if(j==need.length) return i;
+        }
+        return -1;
+    }
 ## Prefix and Suffix
 ## Regular Expression
 ## Trie
