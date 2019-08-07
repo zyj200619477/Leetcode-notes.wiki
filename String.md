@@ -1,6 +1,7 @@
 - [Substring](#substring)
   * [Ex.28 Implement strStr()](#ex28-implement-strstr--)
   * [Ex.5 Longest Palindromic Substring](#ex5-longest-palindromic-substring)
+  * [Ex.395 Longest Substring with At Least K Repeating Characters](#ex395-longest-substring-with-at-least-k-repeating-characters)
 - [Prefix and Suffix](#prefix-and-suffix)
 - [Regular Expression](#regular-expression)
 - [Trie](#trie)
@@ -78,7 +79,9 @@ Bruto Force
         return -1;
     }
 ```
-### Ex.395
+### Ex.395 Longest Substring with At Least K Repeating Characters
+Solution 1: two pointers. Loop unique character from 0 to 26. If unique <= than u, move right pointer, if unique>u, move left pointer, update the len between right-left;
+Time Complexity is O(n) since both pointer move exact once. Space Complexity is O(1) only store constant.
 ```
 class Solution {
     public int longestSubstring(String s, int k) {
@@ -114,6 +117,40 @@ class Solution {
           
         }
         return max;
+    }
+}
+```
+Solution 2:
+basic idea it's to use those char which counting is smaller than k as a 'wall' and divide the string into two parts and use recursion on the two parts.
+TimeComplexity is O(n),space is also O(n)
+```
+class Solution {
+    public int longestSubstring(String s, int k) {
+       char[] str = s.toCharArray();
+       return divid(str,0,s.length(),k);
+    }
+    private int divid(char[] str,int start,int end,int k){
+        if(end-start<k) return 0;
+        //calculate the frequency of character in substring
+        int[] fre=new int[26];
+        for(int i=start;i<end;i++){
+            int index=str[i]-'a';
+            fre[index]++;
+        }
+        for(int i=0;i<26;i++){
+            if(fre[i]<k &&fre[i]>0){        
+            for(int j=start;j<end;j++){
+                if(str[j]==(i+'a')){
+                    int res1=divid(str,start,j,k);
+                    int res2=divid(str,j+1,end,k);
+                    return Math.max(res1,res2);
+                }
+            }  
+            }
+             
+            
+        }
+        return end-start;
     }
 }
 ```
