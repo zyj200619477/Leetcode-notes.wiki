@@ -214,6 +214,7 @@ class Trie {
 ```
 Solution 2 map 
 Map<Character,TrieNode> children;
+Similiary Ex.677 Map Sum Pairs
 ## Others
 ### Ex6.ZigZag  Conversion
 Convert the string using StringBuffer each row. Read the string from vertical down and incline upward.Time complexity and space complexity both O(n).
