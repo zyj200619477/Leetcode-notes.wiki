@@ -78,6 +78,45 @@ Bruto Force
         return -1;
     }
 ```
+### Ex.395
+```
+class Solution {
+    public int longestSubstring(String s, int k) {
+        int[] counts=new int[26];
+        int max=0;
+        for(int u=1;u<=26;u++){
+            int left=0;
+            int right=0;
+            int unique=0;
+            int korMore=0;
+             Arrays.fill(counts,0);
+            while(right<s.length()){
+              if(unique<=u){
+                  char c=s.charAt(right);
+                  int r=c-'a';
+                  counts[r]++;
+                  if(counts[r]==1) ++unique;
+                  if(counts[r]==k) ++korMore; 
+                  ++right;
+              }else{
+                  char c=s.charAt(left);
+                  int l=c-'a';
+                  counts[l]--;
+                  if(counts[l]==0) --unique;
+                  if(counts[l]==(k-1)) --korMore;
+                  ++left;
+              }  
+            
+            if(unique==u &&korMore==u){
+                max=Math.max(max,right-left);//not right-left+1 cause right already +1
+            }
+            }
+          
+        }
+        return max;
+    }
+}
+```
 ## Prefix and Suffix
 ## Regular Expression
 ## Trie
