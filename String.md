@@ -157,6 +157,61 @@ class Solution {
 ## Prefix and Suffix
 ## Regular Expression
 ## Trie
+### Ex.208 Implement Trie (Prefix Tree)
+Solution 1:Array
+```
+class TrieNode{
+        boolean isEndOfWord;
+        TrieNode[] children;
+        public TrieNode(){
+            this.children=new TrieNode[26];
+            this.isEndOfWord=false;
+        }
+}
+class Trie {
+
+    TrieNode root;
+    /** Initialize your data structure here. */
+    public Trie() {
+        root=new TrieNode();
+    }
+    
+    /** Inserts a word into the trie. */
+    public void insert(String word) {
+    TrieNode cur=root;
+        for(char c:word.toCharArray()){
+            if(cur.children[c-'a']==null)
+                cur.children[c-'a']=new TrieNode();
+            cur=cur.children[c-'a'];
+        }
+        cur.isEndOfWord=true;
+    }
+    
+    /** Returns if the word is in the trie. */
+    public boolean search(String word) {
+        TrieNode cur=root;
+        for(char c:word.toCharArray()){
+            if(cur.children[c-'a']==null){
+                return false;
+            }
+            cur=cur.children[c-'a'];
+        }
+        return cur.isEndOfWord;
+    }
+    
+    /** Returns if there is any word in the trie that starts with the given prefix. */
+    public boolean startsWith(String prefix) {
+         TrieNode cur=root;
+        for(char c:prefix.toCharArray()){
+            if(cur.children[c-'a']==null){
+                return false;
+            }
+            cur=cur.children[c-'a'];
+        }
+        return true;
+    }
+}
+```
 ## Others
 ### Ex6.ZigZag  Conversion
 Convert the string using StringBuffer each row. Read the string from vertical down and incline upward.Time complexity and space complexity both O(n).
