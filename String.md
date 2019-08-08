@@ -5,6 +5,9 @@
 - [Prefix and Suffix](#prefix-and-suffix)
 - [Regular Expression](#regular-expression)
 - [Trie](#trie)
+  * [Ex.208 Implement Trie (Prefix Tree)](#ex208-implement-trie--prefix-tree-)
+  * [Ex.677 Map Sum Pairs](#ex677-map-sum-pairs) 
+  * [Ex.211 Add and Search Word - Data structure design](#ex211-add-and-search-word---data-structure-design)
 - [Others](#others)
   * [Ex6.ZigZag  Conversion](#ex6zigzag--conversion)
 # String
@@ -214,7 +217,63 @@ class Trie {
 ```
 Solution 2 map 
 Map<Character,TrieNode> children;
-Similiary Ex.677 Map Sum Pairs
+Similiary 
+### Ex.677 Map Sum Pairs
+### Ex.211 Add and Search Word - Data structure design
+```
+class TrieNode{
+    boolean isEndOfWord;
+    TrieNode[] children;
+   public TrieNode(){
+       this.children = new TrieNode[26];
+       this.isEndOfWord=false;
+   } 
+}
+class WordDictionary {
+    TrieNode root;
+    /** Initialize your data structure here. */
+    public WordDictionary() {
+        root = new TrieNode();
+    }
+    
+    /** Adds a word into the data structure. */
+    public void addWord(String word) {
+        TrieNode[] c = root.children;
+        for(int i = 0;i < word.length(); i++) {
+            char cur = word.charAt(i);
+            if(c[cur -'a'] == null) {
+                c[cur-'a']=new TrieNode();
+            }
+            if (i == word.length() - 1) c[cur-'a'].isEndOfWord = true;
+            c = c[cur-'a'].children;
+        }
+    }
+    
+    /** Returns if the word is in the data structure. A word could contain the dot character '.' to represent any one letter. */
+    public boolean search(String word) {
+      return dfs(word,0,root.children,root);
+    }
+    public boolean dfs(String word,int index, TrieNode[] dic,TrieNode pre){
+        if(index==(word.length())) return pre.isEndOfWord;
+        char c=word.charAt(index);
+        boolean result = false;
+        if(c=='.'){
+            for(int i=0;i<26;i++){
+                if(dic[i]!=null){
+                    result =  result || dfs(word,index+1,dic[i].children,dic[i]);
+                    if (result) {
+                        return result;
+                    }
+                }
+            }
+        }else if(dic[c-'a']!=null){
+            return dfs(word,index+1,dic[c-'a'].children,dic[c-'a']);
+        }
+        return false;
+    }
+        
+}
+```
 ## Others
 ### Ex6.ZigZag  Conversion
 Convert the string using StringBuffer each row. Read the string from vertical down and incline upward.Time complexity and space complexity both O(n).
