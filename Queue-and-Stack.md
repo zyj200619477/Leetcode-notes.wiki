@@ -6,6 +6,7 @@
 - [Design Data Structure](#design-data-structure)
 # Queue and Stack
 ## Priority Queue
+[Introduction to Priority Queue](https://www.cnblogs.com/CarpenterLee/p/5488070.html)
 ## Using Queue for BFS
 ## Using Stack for DFS
 ## Stack/Queue Application
