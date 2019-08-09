@@ -300,7 +300,7 @@ class Solution {
 }
 ```
 ### Ex6.ZigZag  Conversion
-Walk problem, use an array to store direction.
+Walk problem, use an array to store direction. Time and space Complexity is O(m*n)
 ```
 class Solution {
     public int[] findDiagonalOrder(int[][] matrix) {
