@@ -51,6 +51,39 @@ class Solution {
     }
 }
 ```
+### Ex.127 Word Ladder
+```
+class Solution {
+    public int ladderLength(String beginWord, String endWord, List<String> wordList) {
+        Set<String> dict = new HashSet<String>( wordList );
+        if( dict.size() == 0 || !dict.contains( endWord ) ) return 0;
+        Queue<String> queue = new LinkedList<>();
+        int level = 2;
+        queue.add( beginWord );
+        dict.remove(beginWord);
+        while( !queue.isEmpty() ){
+            int size = queue.size();
+            for( int j=0; j<size; j++ ){
+                String word = queue.poll();
+                for(int i = 0; i < word.length(); i++){
+                    char[] words = word.toCharArray();
+                    for(char c='a'; c<='z'; c++){
+                        words[i] = c;
+                        String newWord = new String(words);
+                        if(newWord.equals( endWord )) return level ;
+                        if(dict.remove( newWord )){
+                            queue.add( newWord );
+                        }
+                    }
+                }
+            }
+            level++;
+            
+        }
+        return 0;
+    }
+}
+```
 ## Using Stack for DFS
 ### Ex.200 Number of Islands
 ```
