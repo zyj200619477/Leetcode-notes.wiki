@@ -9,7 +9,7 @@
 [Introduction to Priority Queue](https://www.cnblogs.com/CarpenterLee/p/5488070.html)
 ## Using Queue for BFS
 ### Ex.200 Number of Islands
-"
+```
 class Solution {
     public int numIslands(char[][] grid) {
         if(grid == null || grid.length == 0 ) return 0;
@@ -50,6 +50,7 @@ class Solution {
         return res;
     }
 }
+```
 ## Using Stack for DFS
 ## Stack/Queue Application
 ## Monotone Stack
