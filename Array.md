@@ -15,19 +15,18 @@ class Solution {
         int left = 0;
         int right = height.length-1;
         while(left < right){
-            
             int ht = Math.min( height[left], height[right]);
             max = Math.max(max, (right-left)*ht);
             if(height[left] <= height[right]){
                 left ++;
             }else{
                 right --;
-            }
-            
+            }  
         }
         return max;
     }
 }
+
 # Backtracking
 
 # Binary Search
