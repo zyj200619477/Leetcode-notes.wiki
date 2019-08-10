@@ -8,6 +8,48 @@
 ## Priority Queue
 [Introduction to Priority Queue](https://www.cnblogs.com/CarpenterLee/p/5488070.html)
 ## Using Queue for BFS
+### Ex.200 Number of Islands
+"
+class Solution {
+    public int numIslands(char[][] grid) {
+        if(grid == null || grid.length == 0 ) return 0;
+         int row = grid.length;
+        int rowWidth = grid[0].length;
+        Queue<Integer> queue = new LinkedList<>();
+        int res = 0;
+        for(int i=0; i < row; i++){
+            for(int j=0; j < rowWidth; j++){
+                if(grid[i][j] == '1'){
+                    queue.add( rowWidth*i + j);
+                    grid[i][j] = '0';
+                    res ++;
+                }
+                while(!queue.isEmpty()){
+                    int num = queue.remove();
+                    int r = num / rowWidth;
+                    int c = num % rowWidth;
+                    if(r - 1 >= 0 && grid[r - 1][c] == '1'){
+                        grid[r - 1][c] = '0';
+                        queue.add((r - 1) * rowWidth + c);
+                    }
+                    if(r + 1 < row && grid[r+1][c] == '1'){
+                        grid[r + 1][c] = '0';
+                        queue.add((r + 1) * rowWidth + c);
+                    }
+                    if(c - 1 >= 0 && grid[r][c - 1] == '1'){
+                        grid[r][c - 1] = '0';
+                        queue.add(r * rowWidth + c - 1);
+                    }
+                    if(c + 1 < rowWidth && grid[r][c + 1] == '1'){
+                        grid[r][c + 1] = '0';
+                        queue.add(r * rowWidth + c + 1);
+                    }
+                }
+            }
+        }
+        return res;
+    }
+}
 ## Using Stack for DFS
 ## Stack/Queue Application
 ## Monotone Stack
