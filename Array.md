@@ -9,6 +9,7 @@
 # Two pointer method
 ##
 
+
 class Solution {
     public int maxArea(int[] height) {
         int max = 0;
@@ -26,6 +27,7 @@ class Solution {
         return max;
     }
 }
+
 
 # Backtracking
 
