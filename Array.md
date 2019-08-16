@@ -70,6 +70,46 @@ class Solution {
     }
 }
 ```
+## Ex.40 Combinations II
+```
+class Solution {
+    public List<List<Integer>> combinationSum2(int[] candidates, int target) {
+         List<List<Integer>> results = new ArrayList<>();
+        
+        if(candidates == null) return results;
+        
+        Arrays.sort(candidates);
+        List<Integer> combination = new ArrayList<>();
+        //把所有以[]开头的和为targetde组合放到results里
+        recursion(candidates, 0, target, combination, results);
+        
+        return results;
+    }
+    private void recursion(int[] candidates, int startIndex, int remainTarget, List<Integer> combination, List<List<Integer>> results){
+        //3.递归出口
+        if(remainTarget == 0){
+            results.add(new ArrayList<Integer>(combination));
+            return;
+        }
+        
+        //2.递归拆解
+        for(int i = startIndex; i < candidates.length; i++){
+            if(remainTarget < candidates[i]){
+                break;
+            }
+            //for each level, can't add same element, but for startindex, it cannot be escaped.
+            if(i != startIndex && candidates[i] == candidates[i - 1]){
+                continue;
+            }
+          
+            combination.add(candidates[i]); //[1,2] -[1,2,3]
+            //avoid using same element
+            recursion(candidates, i + 1, remainTarget - candidates[i], combination, results); 
+            combination.remove(combination.size() - 1); // [1,2,3]->[1,2]
+        }  
+    }
+}
+```
 # Binary Search
 
 # Uncategorized
