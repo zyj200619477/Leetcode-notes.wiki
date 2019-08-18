@@ -4,7 +4,13 @@
   * [Ex. 76 Minimum Window Substring](#ex-76-minimum-window-substring)
 - [Backtracking](#backtracking)
   * [Ex.39 Combination sum](#ex39-combination-sum)
-  * [Ex.40 Combinations sum II](#ex40-combinations-sum-ii)
+  * [Ex.40 Combinations Sum II](#ex40-combinations-sum-ii)
+  * [Ex.216 Combination Sum III](#ex216-combination-sum-iii)
+  * [Ex.131 Palindrome Partitioning](#ex131-palindrome-partitioning)
+  * [Ex.22 Generate Parentheses](#ex22-generate-parentheses)
+  * [Ex.78 Subsets](#ex78-subsets)
+  * [Ex.46 Permutations](#ex46-permutations)
+  * [Ex.47 Permutations II](#ex47-permutations-ii)
 - [Binary Search](#binary-search)
 - [Uncategorized](#uncategorized)
 # Arrays
@@ -341,7 +347,43 @@ class Solution {
     }
 }
 ```
-
+## Ex. 47 Permutations II
+```
+class Solution {
+    public List<List<Integer>> permuteUnique(int[] nums) {
+    List<List<Integer>> res = new ArrayList<>();
+        List<Integer> permutations = new ArrayList<>();
+        boolean[] used = new boolean[nums.length];
+        if(nums == null){
+            return res;
+        }
+        if(nums.length == 0){
+            res.add(permutations);
+            return res;
+        }
+        Arrays.sort(nums);
+        helper(nums, res, permutations, used);
+        return res;
+    }
+    private void helper(int[] nums, List<List<Integer>> res, List<Integer> permutations, boolean[] used){
+        if(permutations.size() == nums.length){
+            res.add(new ArrayList<Integer>(permutations));
+            return;
+        }
+        for(int i = 0; i < nums.length; i++){
+            if(used[i]){
+                continue;
+            }
+           if(i != 0 && nums[i] == nums[i - 1]  && !used[i - 1]) continue;
+            permutations.add(nums[i]);
+            used[i] =  true;
+            helper(nums, res, permutations, used);
+            used[i] = false;
+            permutations.remove(permutations.size() - 1);
+        }
+    }
+}
+```
 # Binary Search
 
 # Uncategorized
