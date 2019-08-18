@@ -160,7 +160,44 @@ class Solution {
     }
 }
 ```
-Ex.131 Palindrome Partitioning
+## Ex.216 Combination Sum III
+```
+class Solution {
+    public List<List<Integer>> combinationSum3(int k, int n) {
+        List<List<Integer>> res = new ArrayList<>();
+        if(n == 0 || k == 0){
+            return res;
+        }
+        List<Integer> list = new ArrayList<>();
+        helper(1, res, list, n, k);
+        return res;
+    }
+    private void helper(int index, List<List<Integer>> res, List<Integer> list, int target, int k){
+        if (list.size() > k) {
+            return;
+        }
+        if(list.size() == k && target == 0){
+          res.add(new ArrayList<Integer>(list)); 
+          return;
+        }
+        if (list.size() == k)  {
+		return;
+	    }
+        for(int i = index; i <= 9; i++){
+            if(i > target) break;
+            list.add(i);
+            helper(i + 1, res, list, target - i, k);
+            list.remove(list.size() - 1);
+        }
+    }
+}
+```
+Ex377 - Combination Sum IV
+Solution: DP
+Q: Why not backtracking?
+A: Backtracking is applied only when we are asked to get all the valid instances. In Ex377 the goal is just to find "the NUMBER of possible combinations", without the need of knowing what are these combinations.
+
+## Ex.131 Palindrome Partitioning
 ```
 class Solution {
     public List<List<String>> partition(String s) {
@@ -187,6 +224,84 @@ class Solution {
             if(str.charAt(start++) != str.charAt(end--)) return  false;    
         }
         return  true;
+    }
+}
+```
+## Ex.22 Generate Parentheses
+```
+class Solution {
+    public List<String> generateParenthesis(int n) {
+        List<String> res = new ArrayList<>();
+        backtrack(res, "", 0, 0, n);
+        return res;
+    }
+    private void backtrack(List<String> ans, String current, int open, int close, int max){
+        if(current.length() == 2 * max) {
+            ans.add(current);
+            return;
+        }
+        if(open < max){
+            backtrack(ans, current + "(", open + 1, close, max);
+        }
+        if(close < open){
+            backtrack(ans, current + ")", open, close + 1, max);
+        }
+    }
+}
+```
+## Ex.78 Subsets
+```
+class Solution {
+    public List<List<Integer>> subsets(int[] nums) {
+        List<List<Integer>> res = new ArrayList<>();
+        if(nums.length == 0 || nums == null){
+            return res;
+        }
+        List<Integer> list = new ArrayList<>();
+        int index = 0;
+        Arrays.sort(nums);
+        helper(nums, 0, res, list);
+        return res;
+    }
+    private void helper(int[] nums, int index, List<List<Integer>> res, List<Integer> list){
+        res.add(new ArrayList<Integer>(list));
+        for(int i = index; i < nums.length; i++){
+            list.add(nums[i]);
+            helper(nums, i + 1, res, list);
+            list.remove(list.size() - 1);
+        }
+    }
+}
+```
+Same for subsets II
+skip duplicate elements
+```
+if(i != index && nums[i] == nums[i - 1]){
+                continue;
+            }
+```
+## Ex.77 Combinations
+```
+class Solution {
+     public List<List<Integer>> combine(int n, int k) {
+        List<List<Integer>> res = new ArrayList<>();
+        if(n == 0 || k == 0){
+            return res;
+        }
+        List<Integer> list = new ArrayList<>();
+        int index = 0;
+        helper(1, res, list, n, k);
+        return res;
+    }
+    private void helper(int index, List<List<Integer>> res, List<Integer> list, int n, int k){
+        if(list.size() == k){
+          res.add(new ArrayList<Integer>(list));  
+        }
+        for(int i = index; i <= n; i++){
+            list.add(i);
+            helper(i + 1, res, list, n, k);
+            list.remove(list.size() - 1);
+        }
     }
 }
 ```
