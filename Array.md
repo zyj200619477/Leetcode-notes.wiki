@@ -347,7 +347,7 @@ class Solution {
     }
 }
 ```
-## Ex. 47 Permutations II
+## Ex.47 Permutations II
 ```
 class Solution {
     public List<List<Integer>> permuteUnique(int[] nums) {
@@ -372,11 +372,11 @@ class Solution {
         }
         for(int i = 0; i < nums.length; i++){
             if(used[i]){
-                continue;
+                continue;//use used[] to avoid using same element
             }
            if(i != 0 && nums[i] == nums[i - 1]  && !used[i - 1]) continue;
             permutations.add(nums[i]);
-            used[i] =  true;
+            used[i] =  true;  
             helper(nums, res, permutations, used);
             used[i] = false;
             permutations.remove(permutations.size() - 1);
