@@ -305,6 +305,43 @@ class Solution {
     }
 }
 ```
+## Ex.46 Permutations
+区别是多用一个set控制下一个要取的数不重复，不需要startindex
+```
+class Solution {
+    public List<List<Integer>> permute(int[] nums) {
+        List<List<Integer>> res = new ArrayList<>();
+        List<Integer> permutations = new ArrayList<>();
+        Set<Integer> set = new HashSet<>();
+        if(nums == null){
+            return res;
+        }
+        if(nums.length == 0){
+            res.add(permutations);
+            return res;
+        }
+        helper(nums, res, permutations, set);
+        return res;
+    }
+    private void helper(int[] nums, List<List<Integer>> res, List<Integer> permutations, Set<Integer> set){
+        if(permutations.size() == nums.length){
+            res.add(new ArrayList<Integer>(permutations));
+            return;
+        }
+        for(int i = 0; i < nums.length; i++){
+            if(set.contains(nums[i])){
+                continue;
+            }
+            permutations.add(nums[i]);
+            set.add(nums[i]);
+            helper(nums, res, permutations, set);
+            set.remove(nums[i]);
+            permutations.remove(permutations.size() - 1);
+        }
+    }
+}
+```
+
 # Binary Search
 
 # Uncategorized
