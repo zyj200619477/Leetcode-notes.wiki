@@ -30,6 +30,54 @@ class Solution {
     }
 }
 ```
+#Ex. 76 Minimum Window Substring
+Sliding window method:
+
+ATTENTION!!
+Do not use "==" to compare two Integer objects. Use either a.equals(b) or a.intValue() == b.intValue().
+```
+class Solution {
+    public String minWindow(String s, String t) {
+        if(s.length() == 0 || t.length() == 0) return "";
+        //use a map to store frequency of dic
+        Map<Character,Integer> dicT = new HashMap<>();
+        //use a map to keep track of frequency in slide window
+        Map<Character,Integer> slideT = new HashMap<>();
+        //formed to how many c is satisfied the frequency
+        int formed = 0;
+        int l=0, r=0;
+        for(char c : t.toCharArray()){
+            dicT.put(c, dicT.getOrDefault(c, 0) + 1);
+        }
+        int required = dicT.size();
+        int[] ans = {-1, 0, 0};
+        while(r < s.length()){
+            char c = s.charAt(r);
+            int count = slideT.getOrDefault(c, 0);
+            slideT.put(c, count + 1);
+            if(dicT.containsKey(c) && slideT.get(c).intValue() == dicT.get(c).intValue()){
+                formed++;
+            }
+            while(l <= r && formed == required){
+                char c2 = s.charAt(l);
+                slideT.put(c2, slideT.get(c2) - 1);
+                //update slideWindow length
+                if(ans[0] == -1 || r - l + 1 < ans[0]){
+                    ans[0] = r - l + 1;
+                    ans[1] = l;
+                    ans[2] = r;
+                }
+                if(dicT.containsKey(c2) && slideT.get(c2).intValue() < dicT.get(c2).intValue()){
+                    formed--;
+                }
+                l++;
+            }           
+            r++;
+        }
+        return ans[0] == -1 ? "" : s.substring(ans[1], ans[2] + 1);
+    }
+}
+```
 # Backtracking
 ## Ex.39 Combination sum
 ```
