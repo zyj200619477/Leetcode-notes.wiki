@@ -1,6 +1,7 @@
 - [n-sum Problems](#n-sum-problems)
 - [Two pointer method](#two-pointer-method)
   * [Ex.11 Container With Most Water](#ex11-container-with-most-water)
+  * [Ex. 76 Minimum Window Substring](#ex-76-minimum-window-substring)
 - [Backtracking](#backtracking)
   * [Ex.39 Combination sum](#ex39-combination-sum)
   * [Ex.40 Combinations sum II](#ex40-combinations-sum-ii)
@@ -30,7 +31,7 @@ class Solution {
     }
 }
 ```
-#Ex. 76 Minimum Window Substring
+## Ex. 76 Minimum Window Substring
 Sliding window method:
 
 ATTENTION!!
