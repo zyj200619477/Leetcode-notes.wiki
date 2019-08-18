@@ -160,6 +160,36 @@ class Solution {
     }
 }
 ```
+Ex.131 Palindrome Partitioning
+```
+class Solution {
+    public List<List<String>> partition(String s) {
+        List<List<String>>  result = new ArrayList<>();
+        List<String> list = new ArrayList<>();
+        helper(s, 0, list, result);
+        return  result;
+    }
+    private void helper(String s, int pos, List<String> list, List<List<String>> res){
+        if(s.length() == pos) {
+            res.add(new ArrayList<String>(list));
+        }else{
+            for(int i = pos; i < s.length(); i++){
+                if(isPal(s, pos, i)){
+                    list.add(s.substring(pos, i+1));
+                    helper(s, i+1, list, res);
+                    list.remove(list.size() - 1);
+                }
+            }
+        }
+    }
+    private boolean isPal(String str, int start, int end){
+        while(start < end) {
+            if(str.charAt(start++) != str.charAt(end--)) return  false;    
+        }
+        return  true;
+    }
+}
+```
 # Binary Search
 
 # Uncategorized
