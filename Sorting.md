@@ -12,6 +12,47 @@
 ### Selection sort and insertion sort
 ![](https://github.com/SaoYan/LeetCodeNotes/wiki/assets/sorting_summary.png)
 ### Merge sort
+### Kth Largest(Smallest) Element in an Array
+Solution 1 QuickSelect
+class Solution {
+    public int findKthLargest(int[] nums, int k) {
+        if(nums.length ==0 || nums == null){
+            return  Integer.MAX_VALUE;
+        }
+        return findKthSmallest(nums, 0, nums.length - 1, nums.length - k);
+    }
+    private int findKthSmallest(int[] nums, int start, int end, int k){
+        if (start > end)return Integer.MAX_VALUE;
+        if (start == end){
+            if(start == k) return nums[k];
+            return Integer.MAX_VALUE;
+        }
+        int left = start;
+        Random random = new Random();
+        int pivot = start + random.nextInt(end - start );
+        Swap(nums, pivot, end);
+        for(int i = start; i <= end - 1; i++){
+            if(nums[i] < nums[end]){
+                Swap(nums, left++, i);
+            }
+        }
+        Swap(nums, left, end);
+        if(left == k){
+            return nums[k];
+        }else if(left < k){
+            return findKthSmallest(nums, left + 1, end, k);
+        }else{
+            return findKthSmallest(nums, start, left - 1, k);
+        }
+        
+    }
+    
+    private void Swap(int[] A, int a, int  b){
+        int temp =  A[a];
+        A[a] = A[b];
+        A[b] = temp;
+    }
+}
 ### Quick Sort
 
 
