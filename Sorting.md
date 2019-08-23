@@ -13,11 +13,13 @@
 ![](https://github.com/SaoYan/LeetCodeNotes/wiki/assets/sorting_summary.png)
 ### Merge sort
 ### Quick Sort
+
+
+
 public void quickSort(int[] A, int start, int end) {
         if (start >= end) {
             return;
         }
-
         int index = rand.nextInt(end - start + 1)  + start;
         int pivot = A[index];
         int left = start;
