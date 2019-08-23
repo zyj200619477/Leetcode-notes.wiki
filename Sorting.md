@@ -55,6 +55,36 @@ class Solution {
     }
 }
 ```
+Solution2 minHeap
+Time: O(k) + O((n-k) * logk) | Space: O(K)
+```
+class Solution {
+    public int findKthLargest(int[] nums, int k) {
+        PriorityQueue<Integer> heap = new PriorityQueue<>((n1, n2) -> n1 - n2);
+        for(int n : nums){
+            heap.add(n);
+            if(heap.size()  > k){
+                heap.poll();
+            }
+        }
+        return heap.poll();
+    }
+}
+```
+Solution3 maxHeap
+
+如果考虑k无限接近n
+Max: O(n + nlog(n)) ~= O(nlogn)
+Min: O(n + logk) ~= O(n)
+
+如果考虑k = 0.5n
+Max: O(n + nlogn)
+Min: O(n + nlogn)
+
+如果考虑n 无限大
+Max: O(constant * n) 为什么是constant * n，参考
+Min: O(log(k) * n)
+Time: O(n) + O(k)*log(n) | Space: O(n)
 ### Quick Sort
 
 
