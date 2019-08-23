@@ -14,6 +14,7 @@
 ### Merge sort
 ### Kth Largest(Smallest) Element in an Array
 Solution 1 QuickSelect
+```
 class Solution {
     public int findKthLargest(int[] nums, int k) {
         if(nums.length ==0 || nums == null){
@@ -53,6 +54,7 @@ class Solution {
         A[b] = temp;
     }
 }
+```
 ### Quick Sort
 
 
