@@ -374,6 +374,7 @@ class Solution {
             if(used[i]){
                 continue;//use used[] to avoid using same element
             }
+         //If last element has been add to the list,we can continue add, or have to skip the duplicate one.
            if(i != 0 && nums[i] == nums[i - 1]  && !used[i - 1]) continue;
             permutations.add(nums[i]);
             used[i] =  true;  
