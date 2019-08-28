@@ -8,6 +8,7 @@
 ## EX.234  Palindrome Linked List
 Solution 1:
 recursive
+```
 class Solution {
     ListNode left;
     public boolean isPalindrome(ListNode head) {
@@ -25,7 +26,9 @@ class Solution {
         return l2;
     }
 }
+```
 Solution2: reverse second part:
+```
 class Solution {
     public boolean isPalindrome(ListNode head) {
         if(head==null || head.next==null) return true;
@@ -63,3 +66,4 @@ class Solution {
         return prev;
     }
 }
+```
