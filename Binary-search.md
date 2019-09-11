@@ -1,5 +1,7 @@
-#Ex.Split Array Largest Sum
+#Ex410.Split Array Largest Sum
+Largest sum is between largest number and total sum. Time complexity is O(nlogn), space complexity is O(1)
 ```
+
 class Solution {
     public int splitArray(int[] nums, int m) {
         long sum = 0, max = 0;
