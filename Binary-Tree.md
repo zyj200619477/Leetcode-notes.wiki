@@ -5,15 +5,7 @@
 # Binary Tree
 ## Binary Tree Traversal
 ## Solve Problems: Recursive approach / Iterative approach
-/**
- * Definition for a binary tree node.
- * public class TreeNode {
- *     int val;
- *     TreeNode left;
- *     TreeNode right;
- *     TreeNode(int x) { val = x; }
- * }
- */
+```
 class Solution {
     public int countNodes(TreeNode root) {
         if(root == null) return 0;
@@ -45,5 +37,6 @@ class Solution {
         else return (1 << (height - 1)) + countLastLevel(root.right, height - 1);
     }
 }
+```
 ## From top-down to bottom-up
 ## Others
