@@ -1,4 +1,5 @@
 #Ex.Split Array Largest Sum
+```
 class Solution {
     public int splitArray(int[] nums, int m) {
         long sum = 0, max = 0;
@@ -33,3 +34,4 @@ class Solution {
         return  true;
     }
 }
+```
