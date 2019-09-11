@@ -7,6 +7,44 @@
 # Queue and Stack
 ## Priority Queue
 [Introduction to Priority Queue](https://www.cnblogs.com/CarpenterLee/p/5488070.html)
+### Ex.1057 Campus Bikes
+Time complexity is O(M * N ) * log(M*N)
+```
+class Solution {
+    public int[] assignBikes(int[][] workers, int[][] bikes) {
+        PriorityQueue<int[]> queue = new PriorityQueue<>((a, b) -> {
+            int comp = Integer.compare(a[0], b[0]);
+            if(comp == 0){
+                if(a[1] == b[1]){
+                    return Integer.compare(a[2], b[2]);
+                }
+                return Integer.compare(a[1], b[1]);
+            }
+            return comp;
+        });
+        
+        for(int i = 0; i < workers.length; i++){
+            for(int j = 0; j < bikes.length; j++){
+                int distance = Math.abs(workers[i][0] - bikes[j][0]) + Math.abs(workers[i][1] - bikes[j][1]);
+                queue.offer(new int[] {distance, i, j});
+            }
+        }
+        int[] result = new int[workers.length];
+        Arrays.fill(result, -1);
+        Set<Integer> bikeAssigned = new HashSet<>();
+        
+        while(bikeAssigned.size() < workers.length){
+            int[] pairs = queue.poll();
+            if(!bikeAssigned.contains(pairs[2]) && result[pairs[1]] == -1){
+               bikeAssigned.add(pairs[2]);
+               result[pairs[1]] = pairs[2]; 
+            }
+            
+        }
+        return result;
+    }
+}
+```
 ## Using Queue for BFS
 ### Ex.200 Number of Islands
 ```
