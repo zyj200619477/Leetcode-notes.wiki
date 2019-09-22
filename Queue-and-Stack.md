@@ -122,6 +122,81 @@ class Solution {
     }
 }
 ```
+Ex.126 Word Ladder ii
+错误： 没有把beginword加入到dictionary中，导致null pointer error
+```
+class Solution {
+    public List<List<String>> findLadders(String beginWord, String endWord, List<String> wordList) {
+        List<List<String>> res = new ArrayList<>();
+        Set<String> dic = new HashSet<>(wordList);
+        dic.add(beginWord);
+        if(!dic.contains(endWord))  return res;
+        
+         Map<String, List<String>> map = new HashMap<>();
+        Map<String, Integer> distance = new HashMap<>();
+        List<String> path = new ArrayList<>();
+          bfs(endWord, map, distance, dic);
+        path.add(beginWord);
+        dfs(res, path, beginWord, endWord, distance, map);
+        return res;
+    }
+   private void bfs(String begin, Map<String, List<String>> map, Map<String, Integer> distance, Set<String> dict){
+        Queue<String> queue = new LinkedList<>();
+        queue.offer(begin);
+        distance.put(begin, 0);
+        for (String s : dict) {
+            map.put(s, new ArrayList<String>());
+        }
+        while(!queue.isEmpty()){
+            String cur = queue.poll();
+            for(String next : expand(cur, dict)){
+                map.get(next).add(cur);
+                //if not visited
+                if(!distance.containsKey(next)){
+                    distance.put(next, distance.get(cur) + 1);
+                    queue.offer(next);
+                }
+                
+            }
+        }
+    }
+    
+  private void dfs(List<List<String>> ladders, List<String> path, String crt,
+            String end, Map<String, Integer> distance,
+            Map<String, List<String>> map) {
+        
+        if (crt.equals(end)) {
+            ladders.add(new ArrayList<String>(path));
+            return;
+        } 
+        for (String next : map.get(crt)) {
+            if (distance.containsKey(next) && distance.get(crt) == distance.get(next) + 1) { 
+                path.add(next);
+                dfs(ladders, path, next, end, distance, map);
+                path.remove(path.size() - 1);
+            }
+        }           
+    }
+    
+     private List<String> expand(String crt, Set<String> dict) {
+        List<String> expansion = new ArrayList<String>();
+
+        for (int i = 0; i < crt.length(); i++) {
+            for (char ch = 'a'; ch <= 'z'; ch++) {
+                if (ch != crt.charAt(i)) {
+                    String expanded = crt.substring(0, i) + ch
+                            + crt.substring(i + 1);
+                    if (dict.contains(expanded)) {
+                        expansion.add(expanded);
+                    }
+                }
+            }
+        }
+
+        return expansion;
+    }
+}
+```
 ## Using Stack for DFS
 ### Ex.200 Number of Islands
 ```
