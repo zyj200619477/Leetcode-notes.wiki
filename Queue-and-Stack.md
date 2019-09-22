@@ -122,7 +122,7 @@ class Solution {
     }
 }
 ```
-Ex.126 Word Ladder ii
+### Ex.126 Word Ladder ii
 错误： 没有把beginword加入到dictionary中，导致null pointer error
 ```
 class Solution {
