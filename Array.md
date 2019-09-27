@@ -16,7 +16,7 @@
 # Arrays
 # n-sum Problems
 # next prev less element problem
-## Ex. 84 Largest Rectangle in Histogram# Two pointer method
+## Ex. 84 Largest Rectangle in Histogram
 1.Using array without stack
 get prev less from begin, next less from end
 ```
@@ -83,6 +83,7 @@ class Solution {
     }
 }
 ```
+# Two pointer method
 ## Ex.11 Container With Most Water
 ```
 class Solution {
