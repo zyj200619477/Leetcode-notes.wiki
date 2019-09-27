@@ -15,9 +15,74 @@
 - [Uncategorized](#uncategorized)
 # Arrays
 # n-sum Problems
-
-# Two pointer method
 # next prev less element problem
+## Ex. 84 Largest Rectangle in Histogram# Two pointer method
+1.Using array without stack
+get prev less from begin, next less from end
+```
+class Solution {
+    public int largestRectangleArea(int[] heights) {
+        if (heights == null || heights.length == 0) return 0;
+        int[] ple = new int[heights.length];
+        int[] nle = new int[heights.length];
+        Arrays.fill(ple,  -1);
+        Arrays.fill(nle, heights.length);
+        
+        for(int i = 1; i < heights.length; i++){
+            int j = i - 1;
+            while(j >= 0 && heights[j] >= heights[i]){
+                j = ple[j];
+            }
+            ple[i] = j;
+        }
+        
+        for(int i = heights.length - 2; i >= 0; i--){
+            int j = i + 1;
+            while(j <= heights.length - 1 && heights[j] >= heights[i]){
+                j = nle[j];
+            }
+            nle[i] = j;
+        }
+        int max =  0;
+        for(int i = 0; i < heights.length; i++){
+            max = Math.max(max, (nle[i] - ple[i] -  1) * heights[i]);
+        }
+        return max;
+    }
+}
+```
+solution2 using stack 
+```
+class Solution {
+    public int largestRectangleArea(int[] heights) {
+        if (heights == null || heights.length == 0) return 0;
+        int[] ple = new int[heights.length];
+        int[] nle = new int[heights.length];
+        Arrays.fill(ple,  -1);
+        Arrays.fill(nle, heights.length);
+        Stack<Integer> snle = new Stack<>(), sple = new Stack<>();
+        for(int i = 0; i < heights.length; i++){
+            //错误总结是 heights[sple.peek() ]不是sple.peek()
+            while(!sple.isEmpty() && heights[sple.peek()] >= heights[i]){
+                sple.pop();
+            }
+            ple[i] = sple.isEmpty() ? -1 : sple.peek();
+            sple.push(i);
+            
+            while(!snle.isEmpty() && heights[snle.peek()] > heights[i]){
+                int k = snle.pop();
+                nle[k] = i;
+            }
+            snle.push(i);
+        }
+        int max =  0;
+        for(int i = 0; i < heights.length; i++){
+            max = Math.max(max, (nle[i] - ple[i] -  1) * heights[i]);
+        }
+        return max;
+    }
+}
+```
 ## Ex.11 Container With Most Water
 ```
 class Solution {
