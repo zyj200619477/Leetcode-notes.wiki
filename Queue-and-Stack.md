@@ -290,3 +290,35 @@ class Solution {
 }
 ```
 ## Design Data Structure
+### Ex.399 Evaluate Division
+```
+class Solution {
+    public double[] calcEquation(List<List<String>> equations, double[] values, List<List<String>> queries) {
+        Map<String, Map<String, Double>> map = new HashMap<>();
+        for(int i = 0; i < equations.size(); i++){
+            String first = equations.get(i).get(0);
+            String second = equations.get(i).get(1);
+            map.putIfAbsent(first, new HashMap<>());
+            map.putIfAbsent(second, new HashMap<>());
+            map.get(first).put(second, values[i]);
+            map.get(second).put(first, 1 / values[i]);
+        }
+        
+        double[] res = new double[queries.size()];
+        for(int i = 0; i < queries.size(); i++){
+            res[i] = dfs(map, queries.get(i).get(0), queries.get(i).get(1), 1.0, new HashSet<>());
+        }
+        return res;
+    }
+    private double dfs(Map<String, Map<String, Double>> map, String nominator, String denominator, double temp, Set<String> seen){
+        if(!map.containsKey(nominator) || !seen.add(nominator)) return -1.0;
+        if(nominator.equals(denominator)) return temp;
+        Map<String, Double> nextQuery = map.get(nominator);
+        for(String next : nextQuery.keySet()){
+            double result = dfs(map, next, denominator, temp * nextQuery.get(next), seen);
+            if(result != -1.0) return result;
+        }
+        return -1.0;
+    }
+}
+```
