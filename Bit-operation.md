@@ -2,8 +2,7 @@
 - [Solve Problems: Recursive approach / Iterative approach](#solve-problems--recursive-approach---iterative-approach)
 - [From top-down to bottom-up](#from-top-down-to-bottom-up)
 - [Others](#others)
-# Binary Tree
-## Binary Tree Traversal
+
 ## Lc 397 Integer Replacement
 ```
 class Solution {
@@ -24,5 +23,3 @@ class Solution {
     }
 }
 ```
-## From top-down to bottom-up
-## Others
