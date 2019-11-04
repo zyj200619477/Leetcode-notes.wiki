@@ -4,37 +4,23 @@
 - [Others](#others)
 # Binary Tree
 ## Binary Tree Traversal
-## Solve Problems: Recursive approach / Iterative approach
+## Lc 397 Integer Replacement
 ```
 class Solution {
-    public int countNodes(TreeNode root) {
-        if(root == null) return 0;
-        if(root.left == null) return 1;
-        int height = 0;
-        int nodeSum = 0;
-        TreeNode cur = root;
-        while(cur.left != null){
-            cur= cur.left;
-            nodeSum += (1 << height);
-            height++;
-            
+    public int integerReplacement(int n) {
+        int count = 0;
+        while(n != 1){
+            //if is even number
+            if((n & 1) == 0){
+                n = (n >>> 1);
+            }else if(n == 3 || ((n >>> 1) & 1) == 0){
+                n--;
+            }else{
+                n++;
+            }
+            count++;
         }
-        return nodeSum + countLastLevel(root, height);
-    }
-    private int countLastLevel(TreeNode root, int height){
-        if(height == 1){
-            if(root.right != null) return 2;
-            else if (root.left != null) return 1;
-            else return 0;
-        }
-        TreeNode midNode = root.left;
-        int currentHeight = 1;
-        while(currentHeight < height){
-            midNode = midNode.right;
-            currentHeight ++;
-        }
-        if(midNode == null) return countLastLevel(root.left, height - 1);
-        else return (1 << (height - 1)) + countLastLevel(root.right, height - 1);
+        return count;
     }
 }
 ```
