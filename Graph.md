@@ -33,3 +33,33 @@ class Solution {
     }
 }
 ```
+## Ex802-Final Eventual Safe States
+```
+class Solution {
+    enum State{
+        SAFE,
+        UNSAFE
+    }
+    public List<Integer> eventualSafeNodes(int[][] graph) {
+        if(graph == null || graph.length == 0) return new ArrayList<>();
+        int len = graph.length;
+        State[] state = new State[len];
+        List<Integer> res = new ArrayList<>();
+        for(int i = 0; i < len; i++){
+            if(isSafe(graph, i, state))
+                res.add(i);
+        }
+        return res;
+    }
+    private boolean isSafe(int[][] graph, int node, State[] state){
+        if(state[node] != null)
+            return state[node] == State.SAFE;
+        state[node] = State.UNSAFE;
+        for(int next : graph[node]){
+            if(!isSafe(graph, next, state)) return false;
+        }
+        state[node] = State.SAFE;
+        return true;
+    }
+}
+```
