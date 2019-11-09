@@ -453,7 +453,45 @@ class Solution {
 }
 ```
 # Binary Search
-
+## Ex. 34 Find First and Last Position in Array
+```
+class Solution {
+    public int[] searchRange(int[] nums, int target) {
+        int low = 0, high = nums.length - 1;
+        //base case
+        if(nums.length == 0 || nums == null) return new int[]{-1, -1};
+        while(low < high){
+            int mid = low + (high - low) / 2;
+            if(target > nums[mid]){
+                low = mid + 1;
+            }else{
+                high = mid;
+            }
+        }
+        int[] res = new int[2];
+        if(nums[low] == target){
+            res[0] = low;
+        }else{
+            res[0] = -1;
+        }
+        high = nums.length - 1;
+        while(low < high){
+            int mid = low + (high - low) / 2 + 1;
+            if(target < nums[mid]){
+                high = mid - 1;
+            }else{
+                low = mid;
+            }
+        }
+        if(nums[high] == target){
+            res[1] = high;
+        }else{
+            res[1] = -1;
+        }
+        return res;
+    }
+}
+```
 # Uncategorized
 ## 498 Diagonal Traverse
 We need to keep the order.
