@@ -38,5 +38,25 @@ class Solution {
     }
 }
 ```
+437. Path Sum III
+```
+class Solution {
+    public int pathSum(TreeNode root, int sum) {
+        Map<Integer, Integer> map = new HashMap<>();
+        map.put(0, 1);
+        return getPathSum(map, root, 0, sum);
+    }
+    private int getPathSum(Map<Integer, Integer> map, TreeNode cur, int sum, int target){
+        if(cur == null) return 0;
+        sum += cur.val;
+        int pathToCur = map.getOrDefault(sum - target, 0);
+        map.put(sum, map.getOrDefault(sum, 0) + 1);
+        int res = pathToCur + getPathSum(map, cur.left, sum, target) + getPathSum(map, cur.right, sum, target);
+        //do backtracking
+        map.put(sum, map.get(sum) - 1);
+        return res;
+    }
+}
+```
 ## From top-down to bottom-up
 ## Others
